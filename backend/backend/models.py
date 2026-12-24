@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from .modelUtils import get_upload_path, filefieldFileName
 
@@ -34,6 +35,11 @@ class Skill(models.Model):
      return f"{self.name}"
 
 class Project(OrderedModel):
+  class AwardLevel(models.TextChoices):
+    GOLD = "gold", "Gold"
+    SILVER = "silver", "Silver"
+    BRONZE = "bronze", "Bronze"
+
   title = models.CharField(max_length=255)
   abstract = models.TextField(blank=True, default="")
   # maps to about for now
@@ -46,6 +52,14 @@ class Project(OrderedModel):
   hasVideo = models.BooleanField(default=False)
   isFeatured = models.BooleanField(default=False)
   tech_skills = models.ManyToManyField(Skill, related_name='projects')
+  award = models.CharField(blank=True, default="", max_length=100, help_text="Short name, such as: Best of Expo")
+  awardDetail = models.CharField(blank=True, default="", max_length=100, help_text="Second line, such as: Master's category")
+  awardLevel = models.CharField(blank=True, default="", max_length=10, choices=AwardLevel.choices, help_text="Sets the badge color. Needed when there is an award.")
+
+  def clean(self):
+    super().clean()
+    if self.award and not self.awardLevel:
+      raise ValidationError("Choose an award level, so the badge has a color.")
 
   def __str__(self) -> str:
      return f"{self.title}"
