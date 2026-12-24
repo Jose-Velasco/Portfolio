@@ -9,7 +9,8 @@ class ImageInLine(admin.TabularInline):
 # Register your models here.
 @admin.register(Project)
 class ProjectAdmin(OrderedModelAdmin):
-  list_display = ("title", "abstract", "order", "move_up_down_links")
+  list_display = ("title", "abstract", "isFeatured", "award", "order", "move_up_down_links")
+  list_editable = ("isFeatured",)
 
 @admin.register(Skill)
 class ProjectSkill(admin.ModelAdmin):
