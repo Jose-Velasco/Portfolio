@@ -1,5 +1,4 @@
 from django.db import models
-# from .enums import TechIcon
 from .modelUtils import get_upload_path, filefieldFileName
 
 from ordered_model.models import OrderedModel
@@ -27,11 +26,7 @@ class Image(models.Model):
   def __str__(self) -> str:
      return filefieldFileName(self.image)
 
-# drop table backend_project_tech_skills;
-# ALTER TABLE backend_skill ADD COLUMN project_id BIGINT;
-# ALTER TABLE backend_skill DROP COLUMN imageURL;
 class Skill(models.Model):
-  # project = models.ForeignKey(Project, related_name="skill", on_delete=models.CASCADE)
   name = models.CharField(max_length= 100, unique=True)
   imageURL = models.URLField(default="#")
 
@@ -43,7 +38,6 @@ class Project(OrderedModel):
   abstract = models.TextField(blank=True, default="")
   # maps to about for now
   details = models.TextField(blank=True, default="")
-  # skills = models.ManyToManyField(Skill)
   demoURL = models.URLField(blank=True, default="#")
   codeURL = models.URLField(blank=True, default="#")
   # maps to videoID in frontend for now
