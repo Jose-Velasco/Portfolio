@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from backend.models import Project
+from backend.models import Project, Skill
 
 class ProjectListPageTests(TestCase):
   @classmethod
@@ -41,3 +41,14 @@ class ProjectListPageTests(TestCase):
     self.assertContains(response, "Choose an award level")
     self.project.refresh_from_db()
     self.assertEqual(self.project.award, "Best of Expo")
+
+class AddProjectPageTests(TestCase):
+  def test_new_project_saves_with_the_prefilled_links(self):
+    self.client.force_login(get_user_model().objects.create_superuser("admin", password="password"))
+    url = reverse("admin:backend_project_add")
+    form = self.client.get(url).context["adminform"].form
+    links = {name: form[name].value() for name in ("demoURL", "codeURL", "videoURL")}
+
+    self.client.post(url, {"title": "URBAN-SYN", "tech_skills": [Skill.objects.first().id], **links})
+
+    self.assertTrue(Project.objects.filter(title="URBAN-SYN", demoURL="", codeURL="", videoURL="").exists())

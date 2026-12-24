@@ -44,10 +44,10 @@ class Project(OrderedModel):
   abstract = models.TextField(blank=True, default="")
   # maps to about for now
   details = models.TextField(blank=True, default="")
-  demoURL = models.URLField(blank=True, default="#")
-  codeURL = models.URLField(blank=True, default="#")
+  demoURL = models.URLField(blank=True, default="")
+  codeURL = models.URLField(blank=True, default="")
   # maps to videoID in frontend for now
-  videoURL = models.URLField(blank=True, default="#")
+  videoURL = models.URLField(blank=True, default="")
   album = models.OneToOneField(ImageAlbum, related_name='model', on_delete=models.SET_NULL, blank=True, null=True)
   hasVideo = models.BooleanField(default=False)
   isFeatured = models.BooleanField(default=False)
