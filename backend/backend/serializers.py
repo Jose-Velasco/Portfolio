@@ -4,7 +4,7 @@ from .models import ImageAlbum, Project, Resume, Image, Skill
 class ImageSerializer(serializers.ModelSerializer):
   class Meta:
     model = Image
-    fields = ("image",)
+    fields = ("name", "image")
 
 class ImageAlbumSerializer(serializers.ModelSerializer):
   images = ImageSerializer(many=True, read_only=True)
@@ -32,7 +32,10 @@ class ProjectSerializer(serializers.ModelSerializer):
   tech_skills = SkillSerializer(many=True, read_only=True)
   class Meta:
     model = Project
-    fields = ("title", "abstract", "details", "demoURL", "codeURL", "videoURL", "hasVideo", "isFeatured", "images", "album", "tech_skills")
+    fields = (
+      "id", "title", "abstract", "details", "demoURL", "codeURL", "videoURL", "hasVideo", "isFeatured",
+      "award", "awardDetail", "awardLevel", "images", "album", "tech_skills",
+    )
 
 class ResumeSerializer(serializers.ModelSerializer):
   class Meta:
