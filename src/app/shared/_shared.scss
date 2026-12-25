@@ -1,0 +1,43 @@
+// Colors, breakpoints and mixins only. This file must not output any CSS itself,
+// because every component that imports it would get its own copy.
+
+$color-blue: rgb(44, 195, 239);
+$color-blue-alpha: rgba(44, 195, 239, 0.5);
+$color-blue-dark: #0b7f9f;
+$color-primary-text: #000000;
+$color-secondary-text: #212931;
+$color-primary-border: #eeeeee;
+
+$color-gold: #ffc93c;
+$color-silver: #cfd6dc;
+$color-bronze: #e9a26b;
+
+$tablet: 1100px;
+$phone: 768px;
+
+@mixin sky {
+  background-image: linear-gradient(#b3d9ff, #ffcccc);
+}
+
+@mixin cloud-shadow {
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.13));
+}
+
+@mixin ribbon($color) {
+  --s: 1.1em; /* the ribbon size */
+  --d: 0.5em; /* the depth */
+  --c: 0.5em; /* the cutout part */
+
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 calc(var(--s) + 0.7em) var(--d);
+  color: $color-primary-text;
+  background:
+    conic-gradient(at left var(--s) bottom var(--d),
+      #0000 25%, #0008 0 37.5%, #0004 0) 0 / 50% 100% no-repeat,
+    conic-gradient(at right var(--s) bottom var(--d),
+      #0004 62.5%, #0008 0 75%, #0000 0) 100% / 50% 100% no-repeat;
+  background-color: $color;
+  clip-path: polygon(0 var(--d), var(--s) var(--d), var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--d), 100% var(--d), calc(100% - var(--c)) calc(50% + var(--d) / 2), 100% 100%, calc(100% - var(--s) - var(--d)) 100%, calc(100% - var(--s) - var(--d)) calc(100% - var(--d)), calc(var(--s) + var(--d)) calc(100% - var(--d)), calc(var(--s) + var(--d)) 100%, 0 100%, var(--c) calc(50% + var(--d) / 2));
+}
