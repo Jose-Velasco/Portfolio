@@ -27,7 +27,8 @@ describe('NavHamburgerComponent', () => {
     element = fixture.nativeElement;
     location = TestBed.get(Location);
     // the fake location only forgets the steps ahead of it when it is past its first step
-    location.go("/start");
+    // and the router saves a navigationId with every step
+    location.go("/start", "", { navigationId: 1 });
     fixture.detectChanges();
   });
 
@@ -56,6 +57,7 @@ describe('NavHamburgerComponent', () => {
     click(".menu-btn");
     location.back();
     expect(component.isOpen).toBe(false);
+    expect(document.body.classList).not.toContain("ovh");
   });
 
   it('should only go back in the history when the menu is open', () => {

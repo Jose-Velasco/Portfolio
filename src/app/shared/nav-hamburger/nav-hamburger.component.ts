@@ -29,7 +29,8 @@ export class NavHamburgerComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     // the section is not on the page until there are projects to show in it
     this.hasEarlierWork = this.projectsService.earlierProjects.pipe(map(projects => projects.length > 0));
-    this.historySub = this.location.subscribe(({ state }) => this.setOpen(!!state && state.isMenuOpen));
+    // steps made by the router have a state without isMenuOpen, so this has to become a real true or false
+    this.historySub = this.location.subscribe(({ state }) => this.setOpen(!!(state && state.isMenuOpen)));
   }
 
   get mediaLinks(): MediaLink {
