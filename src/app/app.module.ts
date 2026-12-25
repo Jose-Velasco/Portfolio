@@ -6,6 +6,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
+import { EarlierWorkComponent } from './earlier-work/earlier-work.component';
 import { ProjectInfoModalComponent } from './shared/project-info-modal/project-info-modal.component';
 import { PlaceholderDirective } from './shared/placeholder/placeholder.directive';
 import { ProjectDetailComponent } from './project-detail/project-detail.component';
@@ -17,6 +18,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { ImageCarouselComponent } from './shared/image-carousel/image-carousel.component';
 import { SkillIconLocalUrlPipe } from './shared/pipes/skill-icon-local-url.pipe';
 import { TechCardComponent } from './shared/tech-card/tech-card.component';
+import { ProjectImageComponent } from './shared/project-image/project-image.component';
 
 @NgModule({
   declarations: [
@@ -33,6 +35,8 @@ import { TechCardComponent } from './shared/tech-card/tech-card.component';
     ImageCarouselComponent,
     SkillIconLocalUrlPipe,
     TechCardComponent,
+    EarlierWorkComponent,
+    ProjectImageComponent,
   ],
   imports: [
     BrowserModule,

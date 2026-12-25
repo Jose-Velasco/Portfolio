@@ -1,158 +1,148 @@
-@import "../app.component.scss";
+@import "../shared/shared";
 
-
-a:hover {
-  color: $color-blue;
-}
-
-
-/* for desktop view */
-@media only screen and (min-width: 768px) {
-  /* adjust themiddlw white page divider */
-  .main-wraper {
-      max-width: 92rem;
-      width: calc(100% - 4rem);
-  }
-
-  .project-image-div {
-      width: auto;
-      max-height: 25rem;
-      margin: 2rem 0;
-  }
-
-  .best-project-image {
-    max-height: 25rem;
-    min-height: 24rem;
-    object-fit: contain;
-  }
-
-  .display-code-btn {
-      padding: 0 2.10rem;
-  }
-  /* make sub-projects display 2 posts per row */
-  .articles-wraper {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-      text-align: center;
-      width: 100%;
-      margin: 0;
-  }
-  .project-wraper {
-      box-sizing: border-box;
-      padding: 4rem;
-      width: 50%;
-      background-color: #ffffff;
-  }
-  .project-wraper img {
-      display: block;
-      width: 100%;
-      height: 100%;
-  }
-  /* make the content seperator borders */
-  .articles-wraper article:nth-child(-n + 2) {
-      border-top-width: 0;
-  }
-
-  .articles-wraper article:nth-child(2n - 1) {
-      border-left-width: 0;
-  }
-}
-
-/* for mobile mode */
-@media only screen and (max-width: 768px) {
-  //  code btn
-  .display-code-btn {
-      width: 100%;
-      padding: 0;
-  }
-  #projects-container > .BG {
-      display: none;
-  }
-  .articles-wraper article {
-      padding: 2rem;
-  }
-  .articles-wraper article:nth-child(n) {
-      border-left-width: 0;
-  }
-  .project-wraper .display-code-btn {
-      text-align: center;
-  }
-  .articles-wraper {
-      text-align: center;
-      background-color: #ffffff;
-  }
-}
-
-.project-code-btn-wraper {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 0;
-}
-
-.display-code-btn {
-  box-shadow: inset 0 0 0 2px #212931;
-  display: inline-block;
-  height: 3.70rem;
-  text-transform: uppercase;
-  text-decoration: none;
-  letter-spacing: 0.075em;
-  font-size: 1rem;
-  line-height: 3.5rem;
-  color: #212931;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.display-code-btn:hover {
-  box-shadow: inset 0 0 0 2px rgb(44, 195, 239);
-}
-
-.project-image-div:hover {
-  transform: scale(1.02)
-}
-
-.best-project-image {
-  display: block;
-  width: 100%;
-}
-
-.project-image-div {
-  display: inline-block;
+// Each project draws its own divider into the 2px gap around it, so the lines
+// stay right for any number of projects, even when the last row is not full.
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding-top: 2px;
   overflow: hidden;
-  margin: 4rem 0;
-  transition: 0.2s ease-out;
-
 }
 
-.articles-wraper {
-  border-top: solid 2px #eeeeee;
-  border-bottom: solid 2px #eeeeee;
+.project {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 56px 64px 64px;
+  box-shadow: 0 0 0 2px $color-primary-border;
 }
 
-/* border is set to 0 to remove outside border then using nth in desktop query to make the border to split content */
-.articles-wraper article {
-  border: 0;
-  border-top-width: 2px;
-  border-left-width: 2px;
-  border-color: #eeeeee;
-  border-style: solid;
-  border-top-style: solid
+.project-image {
+  height: 300px;
 }
 
-.project-wraper p {
-  font-size: 1rem;
-  margin: 0 0 2rem 0;
-  text-align: justify;
-  line-height: 2;
-  font-weight: 400;
+.project-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
 }
 
 .project-title {
-  text-transform: uppercase;
-  text-decoration: none;
-  line-height: 1.1;
-  letter-spacing: 0.075em;
-  color: #212931;
+  margin: 0;
+  max-width: 100%;
+  font-size: 28px;
+  line-height: 1.15;
   font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.project-abstract {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+// lines the buttons up along the bottom of the row
+.btn {
+  margin-top: auto;
+}
+
+.project-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 56px;
+  padding: 64px;
+
+  &:nth-child(2) {
+    flex-direction: row-reverse;
+  }
+
+  .project-image {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    max-height: 460px;
+  }
+
+  .project-title {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+
+  .project-abstract {
+    font-size: 18px;
+  }
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 2px -4px;
+  font-size: 16px;
+  line-height: 2;
+  font-weight: 900;
+  @include ribbon($color-gold);
+}
+
+.award-silver {
+  background-color: $color-silver;
+}
+
+.award-bronze {
+  background-color: $color-bronze;
+}
+
+.award-icon {
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+}
+
+@media (max-width: $tablet) {
+  .project {
+    padding: 48px 40px;
+  }
+
+  .project-wide,
+  .project-wide:nth-child(2) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: $phone) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project,
+  .project-wide {
+    gap: 28px;
+    padding: 40px 24px 44px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+
+  .project-title {
+    font-size: 24px;
+  }
+
+  .project-wide .project-title {
+    font-size: 30px;
+  }
+
+  .btn {
+    width: 100%;
+  }
 }

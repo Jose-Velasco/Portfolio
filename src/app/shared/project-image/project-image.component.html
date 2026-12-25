@@ -1,0 +1,6 @@
+<img *ngIf="imageURL; else noImage" [src]="imageURL" [alt]="description">
+<ng-template #noImage>
+  <div class="no-image">
+    <img class="cloud" src="./assets/svgs/cloud.svg" alt="">
+  </div>
+</ng-template>
