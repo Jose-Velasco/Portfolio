@@ -1,0 +1,38 @@
+<section class="skills" aria-labelledby="skills">
+  <div class="edge edge-top" aria-hidden="true">
+    <div class="edge-clouds edge-clouds-back"></div>
+    <div class="edge-clouds"></div>
+  </div>
+  <div class="edge edge-bottom" aria-hidden="true">
+    <div class="edge-clouds edge-clouds-back"></div>
+    <div class="edge-clouds"></div>
+  </div>
+  <img class="cloud cloud-left" src="./assets/svgs/cloud.svg" alt="">
+  <img class="cloud cloud-right" src="./assets/svgs/cloud.svg" alt="">
+
+  <div class="title-cloud">
+    <div class="title-cloud-pole"></div>
+    <div class="title-cloud-face">
+      <svg viewBox="0 0 196 100" aria-hidden="true">
+        <use xlink:href="./assets/svgs/cloud.svg#cloud" width="196" height="100"></use>
+        <circle cx="83" cy="42" r="3.3" fill="#212931"></circle>
+        <circle cx="113" cy="42" r="3.3" fill="#212931"></circle>
+        <path d="M91 49q7 7 14 0" fill="none" stroke="#212931" stroke-width="2.6" stroke-linecap="round"></path>
+        <circle cx="73" cy="50" r="4.5" fill="#ffcccc"></circle>
+        <circle cx="123" cy="50" r="4.5" fill="#ffcccc"></circle>
+      </svg>
+      <h2 id="skills" class="title" tabindex="-1">Skills</h2>
+    </div>
+  </div>
+
+  <div class="keyboard">
+    <ul *ngFor="let row of rows; let rowIndex = index" class="row" [ngClass]="row.cssClass" [attr.aria-label]="row.name">
+      <li class="key key-row-name" aria-hidden="true">{{ row.name }}</li>
+      <li *ngFor="let key of row.keys; let keyIndex = index" class="key" [class.key-text]="!key.icon"
+        [style.animation-delay]="tapDelay(rowIndex, keyIndex)">
+        <img *ngIf="key.icon" [src]="'./assets/images/skills/' + key.icon" alt="">
+        <span>{{ key.name }}</span>
+      </li>
+    </ul>
+  </div>
+</section>

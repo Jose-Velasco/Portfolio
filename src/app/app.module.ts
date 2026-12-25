@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { ProjectComponent } from './project/project.component';
 import { EarlierWorkComponent } from './earlier-work/earlier-work.component';
+import { SkillsKeyboardComponent } from './skills-keyboard/skills-keyboard.component';
 import { ProjectInfoModalComponent } from './shared/project-info-modal/project-info-modal.component';
 import { PlaceholderDirective } from './shared/placeholder/placeholder.directive';
 import { ProjectDetailComponent } from './project-detail/project-detail.component';
@@ -36,6 +37,7 @@ import { ProjectImageComponent } from './shared/project-image/project-image.comp
     SkillIconLocalUrlPipe,
     TechCardComponent,
     EarlierWorkComponent,
+    SkillsKeyboardComponent,
     ProjectImageComponent,
   ],
   imports: [
