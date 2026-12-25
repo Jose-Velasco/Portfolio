@@ -17,7 +17,6 @@ import { Project } from '../shared/project.model';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   isMobileView = false;
-  isHamburgerToggled = false;
   projectsStatus: "loading" | "loaded" | "failed" = "loading";
   @ViewChild(PlaceholderDirective) projectInfoModalHost: PlaceholderDirective;
   private closeSub: Subscription;
@@ -79,10 +78,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   get mediaLinksFromService(): MediaLink {
     return this.mediaLinksService.links;
-  }
-
-  onToggleHamburger(clickEvent: boolean): void {
-    this.isHamburgerToggled = clickEvent;
   }
 
   // A plain href="#featured" would leave the page, because the site uses <base href>.

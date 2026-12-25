@@ -33,36 +33,7 @@
     <!-- used for as view container ref for modal -->
     <ng-template appPlaceholder></ng-template>
 
-    <div class="nav-hamburger-wraper" *ngIf="isMobileView"
-      [ngClass]="{'nav-hamburger-wraper-remove-background-color': isHamburgerToggled}">
-      <app-nav-hamburger (onToggled)="onToggleHamburger($event)"></app-nav-hamburger>
-    </div>
-    <div class="hamburger-backdrop" *ngIf="isMobileView && isHamburgerToggled">
-      <a [href]="mediaLinksFromService.linkedin" target="_blank">
-        <div class="hamburger-link-wraper">
-          <h2>Linkedin</h2>
-          <i class="fa">&#xf08c;</i>
-        </div>
-      </a>
-      <a [href]="mediaLinksFromService.github" target="_blank">
-        <div class="hamburger-link-wraper">
-          <h2>Github</h2>
-          <i class="fa">&#xf09b;</i>
-        </div>
-      </a>
-      <a href="mailto:{{mediaLinksFromService.email}}">
-        <div class="hamburger-link-wraper">
-          <h2>E-mail</h2>
-          <i class="fa">&#xf0e0;</i>
-        </div>
-      </a>
-      <a [href]="mediaLinksFromService.resume" target="_blank">
-        <div class="hamburger-link-wraper">
-          <h2>Resume</h2>
-          <i class="fa">&#xf2bb;</i>
-        </div>
-      </a>
-    </div>
+    <app-nav-hamburger *ngIf="isMobileView" (sectionSelected)="scrollToSection($event)"></app-nav-hamburger>
   </div>
 
 </div>

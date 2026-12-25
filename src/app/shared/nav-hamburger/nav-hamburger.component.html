@@ -1,6 +1,68 @@
-<div (click)="onClick()" class="hamburger-container">
-  <i class="fa" *ngIf="isToggled; else elseBlock">&#xf00d;</i>
-  <ng-template #elseBlock>
-    <i class="fa">&#xf0c9;</i>
-  </ng-template>
-</div>
+<button type="button" class="btn menu-btn" aria-label="Open menu" aria-haspopup="dialog" (click)="open()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</button>
+
+<ng-container *ngIf="isOpen">
+  <div class="backdrop" (click)="close()"></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Menu" cdkTrapFocus cdkTrapFocusAutoCapture>
+    <div class="title-bar">
+      <button type="button" class="close-btn" aria-label="Close menu" (click)="close()">
+        <span class="dot dot-red">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"></path></svg>
+        </span>
+      </button>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+
+    <div class="scroll-area">
+      <div class="sky">
+        <img class="cloud cloud-top" src="./assets/svgs/cloud.svg" alt="">
+        <img class="cloud cloud-middle" src="./assets/svgs/cloud.svg" alt="">
+        <img class="cloud cloud-bottom" src="./assets/svgs/cloud.svg" alt="">
+
+        <nav class="sections" aria-label="Sections">
+          <button type="button" class="btn section-btn" (click)="onSelectSection('featured')">
+            Featured projects
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+          </button>
+          <button type="button" class="btn section-btn" (click)="onSelectSection('skills')">
+            Skills
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+          </button>
+          <button *ngIf="hasEarlierWork | async" type="button" class="btn section-btn" (click)="onSelectSection('earlier')">
+            Earlier work
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+          </button>
+        </nav>
+
+        <nav class="profiles" aria-label="Profile links">
+          <a class="profile" [href]="mediaLinks.linkedin" target="_blank" rel="noopener">
+            <span class="profile-icon">
+              <svg aria-hidden="true"><use xlink:href="./assets/svgs/linkedin.svg#linkedin"></use></svg>
+            </span>
+            LinkedIn
+          </a>
+          <a class="profile" [href]="mediaLinks.github" target="_blank" rel="noopener">
+            <span class="profile-icon profile-icon-github">
+              <svg aria-hidden="true"><use xlink:href="./assets/svgs/github.svg#github-icon"></use></svg>
+            </span>
+            GitHub
+          </a>
+          <a class="profile" href="mailto:{{ mediaLinks.email }}">
+            <span class="profile-icon profile-icon-email">
+              <svg aria-hidden="true"><use xlink:href="./assets/svgs/envelope.svg#envelope-icon"></use></svg>
+            </span>
+            Email
+          </a>
+          <a class="profile" [href]="mediaLinks.resume" target="_blank" rel="noopener">
+            <span class="profile-icon profile-icon-resume">
+              <svg aria-hidden="true"><use xlink:href="./assets/svgs/address-card.svg#adress-card-icon"></use></svg>
+            </span>
+            Resume
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</ng-container>
