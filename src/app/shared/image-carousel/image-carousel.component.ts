@@ -59,6 +59,29 @@ export class ImageCarouselComponent {
     this.isFullScreen = isFullScreen;
   }
 
+  // a click on the dark area around the image closes full screen
+  onFullScreenClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const isOnControls = target.closest("button, .full-screen-controls, .video-preview") !== null;
+    if (!isOnControls && !this.isOnPicture(event)) {
+      this.setFullScreen(false);
+    }
+  }
+
+  // The image element fills the whole stage and the picture is centered inside it,
+  // so the empty space beside the picture also counts as a click on the image.
+  private isOnPicture(event: MouseEvent): boolean {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) {
+      return false;
+    }
+    const box = image.getBoundingClientRect();
+    const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const fromCenterX = Math.abs(event.clientX - (box.left + box.width / 2));
+    const fromCenterY = Math.abs(event.clientY - (box.top + box.height / 2));
+    return fromCenterX <= image.naturalWidth * scale / 2 && fromCenterY <= image.naturalHeight * scale / 2;
+  }
+
   // stopping the event here keeps the project window open, see ProjectInfoModalComponent
   @HostListener('document:keydown.escape', ['$event'])
   onEscape(event: KeyboardEvent): void {

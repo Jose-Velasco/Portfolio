@@ -55,6 +55,15 @@ describe('ImageCarouselComponent', () => {
     expect(element.querySelector('button[aria-label="View full screen"]')).not.toBeNull();
   });
 
+  it('should leave full screen on a click outside the image but not on the controls', () => {
+    fixture.detectChanges();
+    click("View full screen");
+    element.querySelector<HTMLElement>(".full-screen-controls").click();
+    expect(component.isFullScreen).toBe(true);
+    element.querySelector<HTMLElement>(".full-screen").click();
+    expect(component.isFullScreen).toBe(false);
+  });
+
   it('should leave full screen on Escape without closing the project window', () => {
     const onWindowEscape = jasmine.createSpy("onWindowEscape");
     const pressEscape = () => element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

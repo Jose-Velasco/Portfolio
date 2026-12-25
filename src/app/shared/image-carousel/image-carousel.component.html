@@ -23,7 +23,7 @@
 </div>
 
 <div *ngIf="isFullScreen" class="full-screen" role="dialog" aria-modal="true" aria-label="Full screen"
-  cdkTrapFocus cdkTrapFocusAutoCapture>
+  cdkTrapFocus cdkTrapFocusAutoCapture (click)="onFullScreenClick($event)">
   <button type="button" class="round-btn exit-btn" aria-label="Exit full screen" (click)="setFullScreen(false)">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"></path></svg>
   </button>
