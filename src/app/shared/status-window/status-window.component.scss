@@ -15,30 +15,8 @@
 }
 
 .title-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 44px;
+  @include window-title-bar(44px, 22px, 6px);
   padding-left: 14px;
-  border-bottom: 1px solid #383838;
-}
-
-.dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-}
-
-.dot-red {
-  background-color: #c30043;
-}
-
-.dot-yellow {
-  background-color: #eba900;
-}
-
-.dot-green {
-  background-color: #83d23e;
 }
 
 .content {

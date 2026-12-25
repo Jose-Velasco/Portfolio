@@ -10,65 +10,13 @@
 }
 
 .title-bar {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 46px;
+  @include window-title-bar(46px, 24px, 6px);
   padding-left: 2px;
-  border-bottom: 1px solid #383838;
-}
 
-// larger than the dot, so it is easy to tap
-.close-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-
-  &:hover .dot {
-    background-color: #8f0031;
+  .close-btn {
+    @include window-close-btn(44px);
+    margin-right: -10px;
   }
-
-  &:focus-visible {
-    outline: 3px solid $color-blue-dark;
-    outline-offset: -6px;
-  }
-
-  svg {
-    width: 12px;
-    height: 12px;
-    stroke: #ffffff;
-    stroke-width: 2.5;
-  }
-}
-
-.dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-}
-
-.dot-red {
-  background-color: #c30043;
-}
-
-.dot-yellow {
-  background-color: #eba900;
-}
-
-.dot-green {
-  background-color: #83d23e;
 }
 
 .scroll-area {

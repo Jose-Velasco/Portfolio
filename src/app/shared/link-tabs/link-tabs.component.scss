@@ -14,7 +14,7 @@
   justify-content: space-between;
   height: 52px;
   padding: 0 12px 0 22px;
-  background-color: #0076b2;
+  background-color: $color-linkedin;
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
@@ -39,11 +39,11 @@
 }
 
 .link-tab-github {
-  background-color: #333333;
+  background-color: $color-github;
 }
 
 .link-tab-envelope {
-  background-color: #68b8ae;
+  background-color: $color-email;
 }
 
 .link-tab-address-card {

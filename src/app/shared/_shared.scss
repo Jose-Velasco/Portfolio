@@ -12,6 +12,10 @@ $color-gold: #ffc93c;
 $color-silver: #cfd6dc;
 $color-bronze: #e9a26b;
 
+$color-linkedin: #0076b2;
+$color-github: #333333;
+$color-email: #68b8ae;
+
 $tablet: 1100px;
 $phone: 768px;
 
@@ -23,7 +27,69 @@ $phone: 768px;
   filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.13));
 }
 
-// the raised white tiles for tech and awards
+// the bar with the red, yellow and green dots on top of every window
+@mixin window-title-bar($height, $dot-size, $gap) {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: $gap;
+  height: $height;
+  border-bottom: 1px solid #383838;
+  background-color: #ffffff;
+
+  .dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $dot-size;
+    height: $dot-size;
+    border-radius: 50%;
+  }
+
+  .dot-red {
+    background-color: #c30043;
+  }
+
+  .dot-yellow {
+    background-color: #eba900;
+  }
+
+  .dot-green {
+    background-color: #83d23e;
+  }
+}
+
+// the button around the red dot, larger than the dot so it is easy to tap
+@mixin window-close-btn($size) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover .dot-red {
+    background-color: #8f0031;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-blue-dark;
+    outline-offset: -6px;
+  }
+
+  svg {
+    width: 50%;
+    height: 50%;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+  }
+}
+
+// the raised white tiles for tech, awards and the phone menu
 @mixin tile {
   overflow: hidden;
   border-radius: 15px;
