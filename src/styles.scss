@@ -90,8 +90,8 @@ body {
   }
 }
 
-// Animations finish right away instead of being turned off, because the
-// project window starts hidden and needs its opening animation to show up.
+// Animations jump to their end instead of being turned off, so anything that
+// fades in still ends up visible.
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
+import { A11yModule } from '@angular/cdk/a11y';
 import { LayoutModule } from '@angular/cdk/layout';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -45,6 +46,7 @@ import { StatusWindowComponent } from './shared/status-window/status-window.comp
   imports: [
     BrowserModule,
     AppRoutingModule,
+    A11yModule,
     LayoutModule,
     HttpClientModule,
   ],

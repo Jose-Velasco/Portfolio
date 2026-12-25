@@ -1,85 +1,81 @@
-<div class="project-detail-container">
-  <div class="project-circle-containers">
-    <div class="project-circle close-btn button-hover" (click)="onCloseModal()">x</div>
-    <div class="project-circle" style="background-color: #EBA900;"></div>
-    <div class="project-circle" style="background-color: #83D23E;"></div>
+<div class="window">
+  <div class="title-bar">
+    <button type="button" class="close-btn" aria-label="Close project" (click)="onCloseModal()">
+      <span class="dot dot-red">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"></path></svg>
+      </span>
+    </button>
+    <span class="dot dot-yellow"></span>
+    <span class="dot dot-green"></span>
   </div>
-  <hr>
-  <div class="project-content-wrapper">
 
-    <!-- <div id="background-wrap"> -->
-      <div class="cloud-container">
-        <div class="x1">
-            <div class="cloud"></div>
+  <div class="scroll-area">
+    <div class="sky">
+      <img class="cloud cloud-1" src="./assets/svgs/cloud.svg" alt="">
+      <img class="cloud cloud-2" src="./assets/svgs/cloud.svg" alt="">
+      <img class="cloud cloud-3" src="./assets/svgs/cloud.svg" alt="">
+      <img class="cloud cloud-4" src="./assets/svgs/cloud.svg" alt="">
+
+      <div class="content">
+        <h2 id="project-title" class="title">{{ projectDetails.title }}</h2>
+
+        <div *ngIf="videoId || images.length > 0" class="card carousel-card">
+          <svg *ngIf="projectDetails.award" class="rosette" [ngClass]="'award-' + projectDetails.awardLevel"
+            viewBox="0 0 100 130" aria-hidden="true">
+            <path fill="#1d8fb3" d="M30 70 18 126l17-9 11 13 10-56z"></path>
+            <path fill="#1d8fb3" d="M70 70l12 56-17-9-11 13-10-56z"></path>
+            <path class="award-color" d="M91 48A8.4 8.4 0 0 1 87.88 63.69A8.4 8.4 0 0 1 78.99 76.99A8.4 8.4 0 0 1 65.69 85.88A8.4 8.4 0 0 1 50 89A8.4 8.4 0 0 1 34.31 85.88A8.4 8.4 0 0 1 21.01 76.99A8.4 8.4 0 0 1 12.12 63.69A8.4 8.4 0 0 1 9 48A8.4 8.4 0 0 1 12.12 32.31A8.4 8.4 0 0 1 21.01 19.01A8.4 8.4 0 0 1 34.31 10.12A8.4 8.4 0 0 1 50 7A8.4 8.4 0 0 1 65.69 10.12A8.4 8.4 0 0 1 78.99 19.01A8.4 8.4 0 0 1 87.88 32.31A8.4 8.4 0 0 1 91 48Z"></path>
+            <circle cx="50" cy="48" r="32" fill="#fff" stroke="#212931" stroke-width="2.5"></circle>
+            <use *ngIf="!awardPlace" xlink:href="./assets/svgs/trophy.svg#trophy" x="26" y="23.5" width="48" height="48"></use>
+            <text *ngIf="awardPlace" class="award-place" x="50" y="64" font-size="45">{{ awardPlace }}</text>
+          </svg>
+          <app-image-carousel [images]="images" [videoId]="videoId"></app-image-carousel>
         </div>
 
-        <div class="x2">
-            <div class="cloud"></div>
+        <div class="card info-card">
+          <div>
+            <h3 class="heading">About</h3>
+            <p class="about">{{ projectDetails.details }}</p>
+          </div>
+          <div *ngIf="projectDetails.award || projectDetails.tech_skills.length > 0">
+            <ng-container *ngIf="projectDetails.award">
+              <h3 class="heading">Awards</h3>
+              <div class="award-tile" [ngClass]="'award-' + projectDetails.awardLevel">
+                <svg class="medal" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="award-color" cx="12" cy="12" r="12"></circle>
+                  <use *ngIf="!awardPlace" xlink:href="./assets/svgs/trophy.svg#trophy" x="3.6" y="3.6" width="16.8" height="16.8"></use>
+                  <text *ngIf="awardPlace" class="award-place" x="12" y="17.4" font-size="15">{{ awardPlace }}</text>
+                </svg>
+                <div>
+                  <p class="award-name">{{ projectDetails.award }}</p>
+                  <p *ngIf="projectDetails.awardDetail" class="award-detail">{{ projectDetails.awardDetail }}</p>
+                </div>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="projectDetails.tech_skills.length > 0">
+              <h3 class="heading">Tech used</h3>
+              <div class="tech-cards">
+                <app-tech-card *ngFor="let icon of projectDetails.tech_skills" [icon]="icon"></app-tech-card>
+              </div>
+            </ng-container>
+          </div>
         </div>
 
-        <div class="x3">
-            <div class="cloud"></div>
-        </div>
-
-        <div class="x4">
-            <div class="cloud"></div>
-        </div>
-
-        <div class="x5">
-            <div class="cloud"></div>
-        </div>
-        <div class="x6">
-            <div class="cloud"></div>
+        <div *ngIf="demoButton || hasCode" class="buttons">
+          <a *ngIf="demoButton" class="btn" [href]="projectDetails.demoURL" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" [ngSwitch]="demoButton.icon">
+              <path *ngSwitchCase="'demo'" d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"></path>
+              <path *ngSwitchCase="'notebook'" d="M5 3h14v18H5zM9 3v18M12.5 8H16M12.5 12H16"></path>
+              <path *ngSwitchCase="'download'" d="M12 3v12M6.5 10l5.5 5.5 5.5-5.5M4 20.5h16"></path>
+            </svg>
+            {{ demoButton.label }}
+          </a>
+          <a *ngIf="hasCode" class="btn" [href]="projectDetails.codeURL" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>
+            View code
+          </a>
         </div>
       </div>
-    <!-- </div> -->
-
-    <div class="project-title-wrapper ribbon">
-      <h1 class="project-title">{{ projectDetails.title }}</h1>
-    </div>
-    <div *ngIf="!projectDetails.hasVideo; else displayVideo" class="project-image-wrapper">
-        <app-image-carousel [imageURLs]="projectDetails.album.images"></app-image-carousel>
-    </div>
-    <div *ngIf="isLoading">
-      <div class="fa-3x">
-        <i class="fa fa-spinner fa-pulse"></i>
-      </div>
-    </div>
-    <ng-template #displayVideo>
-      <div class="project-video-wraper">
-        <iframe width="420" height="315"
-        [src]="videoURL | safe" frameBorder="0" allowfullscreen>
-        Browser not compatible.
-        </iframe>
-      </div>
-    </ng-template>
-    <div class="project-main-content-wrapper">
-      <div class="about-section">
-        <div class="project-header-text">
-          <h2>About</h2>
-        </div>
-        <div class="project-about-text-container">
-            <p>{{ projectDetails.details }}</p>
-        </div>
-      </div>
-      <div class="tech-used-section">
-        <div class="project-header-text">
-          <h2>Tech used</h2>
-        </div>
-        <div class="tech-cards-container">
-          <app-tech-card *ngFor="let icon of projectDetails.tech_skills" [icon]="icon"></app-tech-card>
-        </div>
-      </div>
-    </div>
-    <div class="project-btn-wraper">
-      <ul class="project-code-btn-wraper">
-        <li>
-          <a [href]="projectDetails.demoURL" target="_blank" class="display-code-btn">Demo</a>
-        </li>
-        <li>
-          <a [href]="projectDetails.codeURL" target="_blank" class="display-code-btn">Code</a>
-        </li>
-      </ul>
     </div>
   </div>
 </div>

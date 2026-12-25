@@ -1,27 +1,56 @@
-<ng-template [ngIf]="imageURLs.length !== 0" [ngIfElse]="noImages">
-  <div class="container">
-    <img [src]="imageURLs[currentImageIndex]?.image">
-    <button class="btn-round carousel-btn img-full-screen-btn" (click)="enableFullScreen()">
-      <i class="fa">&#xf0b2;</i>
+<div class="stage">
+  <ng-container *ngIf="!isFullScreen" [ngTemplateOutlet]="slide"></ng-container>
+</div>
+
+<div class="controls" [class.many-slides]="slideCount > 4">
+  <span *ngIf="slideCount > 1" class="counter" aria-live="polite">{{ counter }}</span>
+  <div *ngIf="slideCount > 1" class="controls-middle">
+    <button type="button" class="round-btn previous-btn" aria-label="Previous" (click)="onPrevious()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
     </button>
-    <button class="carousel-btn previous-btn btn-round " (click)="onPrevious()">
-      <i class="fa">&#xf104;</i>
-    </button>
-    <button class="carousel-btn next-btn btn-round" (click)="onNext()">
-      <i class="fa">&#xf105;</i>
-    </button>
-    <div class="dots-container">
-      <button class="dot" *ngFor="let imgs of imageURLs; index as i" (click)="onClickDot(i)" [ngClass]="{'dot-selected': currentImageIndex == i}"></button>
+    <div *ngIf="slideCount <= 10" class="dots">
+      <button *ngFor="let index of slides" type="button" class="dot" [class.dot-selected]="index === currentIndex"
+        [attr.aria-label]="(isVideo(index) ? 'Video, ' : 'Image, ') + (index + 1) + ' of ' + slideCount"
+        [attr.aria-current]="index === currentIndex" (click)="showSlide(index)"></button>
     </div>
-  </div>
-  <div class="full-screen-container" *ngIf="isImgFullScreen">
-    <div class="backdrop" (click)="disableFullScreen()"></div>
-    <button class="btn-round carousel-btn img-full-screen-btn img-full-screen-close-btn" (click)="disableFullScreen()">
-      <i class="fa">&#xf00d;</i>
+    <button type="button" class="round-btn next-btn" aria-label="Next" (click)="onNext()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
     </button>
-    <img [src]="imageURLs[currentImageIndex]?.image">
   </div>
-</ng-template>
-<ng-template #noImages>
-  <p>Project has no images available...</p>
+  <button type="button" class="round-btn expand-btn" aria-label="View full screen" (click)="setFullScreen(true)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-8 8M3 21l8-8"></path></svg>
+  </button>
+</div>
+
+<div *ngIf="isFullScreen" class="full-screen" role="dialog" aria-modal="true" aria-label="Full screen"
+  cdkTrapFocus cdkTrapFocusAutoCapture>
+  <button type="button" class="round-btn exit-btn" aria-label="Exit full screen" (click)="setFullScreen(false)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"></path></svg>
+  </button>
+  <div class="full-screen-stage">
+    <ng-container [ngTemplateOutlet]="slide"></ng-container>
+  </div>
+  <div *ngIf="slideCount > 1" class="full-screen-controls">
+    <button type="button" class="round-btn" aria-label="Previous" (click)="onPrevious()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
+    </button>
+    <span aria-live="polite">{{ counter }}</span>
+    <button type="button" class="round-btn" aria-label="Next" (click)="onNext()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+    </button>
+  </div>
+</div>
+
+<ng-template #slide>
+  <img *ngIf="currentImage as image" class="image" [src]="image.image" [alt]="image.name">
+  <ng-container *ngIf="isVideo(currentIndex)">
+    <iframe *ngIf="isPlaying" class="video" title="Project video" allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin" [src]="videoId | safe"></iframe>
+    <ng-container *ngIf="!isPlaying">
+      <img class="video-preview" src="https://i.ytimg.com/vi/{{ videoId }}/hqdefault.jpg" alt="">
+      <button type="button" class="play-btn" aria-label="Play video" (click)="onPlay()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17l14-8.5z"></path></svg>
+      </button>
+    </ng-container>
+  </ng-container>
 </ng-template>

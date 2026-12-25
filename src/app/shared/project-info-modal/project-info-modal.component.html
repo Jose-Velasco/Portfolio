@@ -1,7 +1,5 @@
 <div class="back-drop" (click)="onClose()"></div>
-<div class="project-info-box">
-  <app-project-detail (renderDefaultCloseButton)="setRenderDefaultCloseButton($event)" (closeModal)="onClose()"></app-project-detail>
-  <div class="project-info-box-actions" *ngIf="showRenderDefaultCloseButton">
-    <button (click)="onClose()" type="button" class="btn-round">X</button>
-  </div>
+<div class="project-info-box" role="dialog" aria-modal="true" aria-labelledby="project-title"
+  cdkTrapFocus cdkTrapFocusAutoCapture>
+  <app-project-detail (closeModal)="onClose()"></app-project-detail>
 </div>
