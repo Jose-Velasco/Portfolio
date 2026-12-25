@@ -1,16 +1,19 @@
-<div class="articles-wraper">
-  <article *ngFor="let project of projects | async" class="project-wraper">
-      <header class="project-header-container">
-        <h1 class="project-title">{{ project.title }}</h1>
-      </header>
-      <div class="project-image-div">
-        <img [src]="project.album.thumbnail" class="best-project-image" alt="">
-      </div>
-      <p>{{ project.abstract }}</p>
-      <ul class="project-code-btn-wraper">
-        <li>
-          <a (click)="onViewProject(project)" class="display-code-btn">View Project</a>
-        </li>
-      </ul>
+<div class="projects">
+  <article *ngFor="let project of projects | async; let i = index" class="project" [class.project-wide]="i < 2">
+    <app-project-image class="project-image"
+      [imageURL]="project.cardImage?.image"
+      [description]="project.cardImage?.name"></app-project-image>
+    <div class="project-text">
+      <p *ngIf="project.award" class="award" [ngClass]="'award-' + project.awardLevel">
+        <svg class="award-icon" aria-hidden="true">
+          <use xlink:href="./assets/svgs/trophy.svg#trophy"></use>
+        </svg>
+        {{ project.award }}
+      </p>
+      <h3 class="project-title">{{ project.title }}</h3>
+      <p class="project-abstract">{{ project.abstract }}</p>
+      <a class="btn" [routerLink]="[]" [queryParams]="{ project: project.link }"
+        [attr.aria-label]="'View project: ' + project.title">View project</a>
+    </div>
   </article>
 </div>

@@ -1,5 +1,6 @@
-import { Pipe, PipeTransform, SecurityContext } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Pipe, PipeTransform } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { isYoutubeId } from '../project-urls';
 
 @Pipe({
   name: 'safe'
@@ -7,14 +8,14 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class SafePipePipe implements PipeTransform {
 
   constructor(private sanitizer: DomSanitizer) {}
-  // use pipe to bind to [src] of iframe tag to display dynamic url
-  // sanitizer.sanitize function inside of bypassSecurityTrustResourceUrl
-  // might not be needed if not then just pass the url parameter in the bypass
-  transform(url) {
-    // return this.sanitizer.bypassSecurityTrustResourceUrl(
-    //   this.sanitizer.sanitize(SecurityContext.URL,`https://www.youtube.com/embed/${url}`)
-    //   );
-    return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${url}`);
+
+  // Turns a YouTube video id into an address for an iframe. The bypass switches off
+  // Angular's safety check, so nothing but a real video id may get this far.
+  transform(videoId: string): SafeResourceUrl | null {
+    if (!isYoutubeId(videoId)) {
+      return null;
+    }
+    return this.sanitizer.bypassSecurityTrustResourceUrl(`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`);
   }
 
 }

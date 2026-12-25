@@ -1,7 +1,9 @@
-import { Component, OnInit, ComponentFactoryResolver, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ComponentFactoryResolver, ViewChild, OnDestroy, Inject } from '@angular/core';
+import { DOCUMENT, Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectInfoModalComponent } from '../shared/project-info-modal/project-info-modal.component';
 import { PlaceholderDirective } from '../shared/placeholder/placeholder.directive';
-import { Subscription } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ProjectsService } from '../services/projects.service';
 import { MediaLinksService } from '../services/media-links.service';
@@ -14,13 +16,15 @@ import { Project } from '../shared/project.model';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  isMobileView: boolean = false;
-  isHamburgerToggled: boolean = false;
-  isLoadingProjects: boolean = true;
+  isMobileView = false;
+  projectsStatus: "loading" | "loaded" | "failed" = "loading";
   @ViewChild(PlaceholderDirective) projectInfoModalHost: PlaceholderDirective;
   private closeSub: Subscription;
   private mobileViewSub: Subscription;
   private onProjectSelectedSub: Subscription;
+  private projectLinkSub: Subscription;
+  // true while the visitor is still on the project link that brought them to the site
+  private cameFromProjectLink: boolean;
   private onFetchProjectsSubscription: Subscription;
   private onFetchResumeSubscription: Subscription;
 
@@ -28,7 +32,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     private componentFactoryResolver: ComponentFactoryResolver,
     private breakpointObserver: BreakpointObserver,
     private projectsService: ProjectsService,
-    private mediaLinksService: MediaLinksService) { }
+    private mediaLinksService: MediaLinksService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location,
+    @Inject(DOCUMENT) private document: Document) { }
 
   ngOnInit(): void {
 
@@ -47,32 +55,52 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       });
 
-      // when a projects is selected for viewing open modal
-      this.onProjectSelectedSub = this.projectsService.projectSelectedObserv
-        .subscribe((projectIndex: Project) => {
-          if (projectIndex != null) {
-            this.onClick();
-          }
+    // when a projects is selected for viewing open modal
+    this.onProjectSelectedSub = this.projectsService.projectSelectedObserv
+      .subscribe((project: Project) => {
+        if (project != null) {
+          this.showProjectInfoModal();
+        } else if (this.projectInfoModalHost) {
+          this.projectInfoModalHost.viewContainerRef.clear();
+        }
+      });
+
+    // The address decides which project is open, so links, refresh, Back and Forward all work.
+    // A link can arrive before the projects do, which is why it waits for both.
+    this.cameFromProjectLink = this.route.snapshot.queryParamMap.has("project");
+    this.projectLinkSub = combineLatest([this.route.queryParamMap, this.projectsService.projects])
+      .subscribe(([params, projects]) => {
+        const link = params.get("project");
+        this.cameFromProjectLink = this.cameFromProjectLink && link !== null;
+        this.projectsService.onProjectSelected(projects.find(project => project.matchesLink(link)) || null);
       });
   }
 
-  get mediaLinksFromService(): MediaLink{
+  get mediaLinksFromService(): MediaLink {
     return this.mediaLinksService.links;
   }
 
-  onToggleHamburger(clickEvent: boolean): void {
-    this.isHamburgerToggled = clickEvent;
+  // A plain href="#featured" would leave the page, because the site uses <base href>.
+  // Focus moves too, so the next Tab press continues from the section.
+  scrollToSection(id: string): void {
+    const section = this.document.getElementById(id);
+    const isMotionReduced = this.breakpointObserver.isMatched("(prefers-reduced-motion: reduce)");
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: isMotionReduced ? "auto" : "smooth" });
   }
 
-  // onClickFeaturedProject() {
-  //   this.projectsService.firstFeaturedProjectIndex();
-  // }
-
-  onClick(): void {
-    this.showProjectInfoModal("modal clicked");
+  private closeProject(): void {
+    this.projectsService.onProjectSelected(null);
+    if (this.cameFromProjectLink) {
+      // going back would leave the site, so change the address in place
+      this.router.navigate([], { queryParams: {}, replaceUrl: true });
+    } else {
+      // same as the Back button, so closed projects do not pile up in the history
+      this.location.back();
+    }
   }
 
-  private showProjectInfoModal(message: string): void {
+  private showProjectInfoModal(): void {
     const projectInfoModalCmpFactory = this.componentFactoryResolver.resolveComponentFactory(
       ProjectInfoModalComponent
     );
@@ -82,26 +110,35 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     const componentRef = hostViewContainerRef.createComponent(projectInfoModalCmpFactory);
 
-    // use .instance to access to the properties of the modal to be able to assign values
-    componentRef.instance.message = "This is from comonpnetRef instance";
     this.closeSub = componentRef.instance.close.subscribe(() => {
       this.closeSub.unsubscribe();
-      hostViewContainerRef.clear();
+      this.closeProject();
     });
   }
 
   onFetchProjects() {
-    return this.projectsService.fetchProject().subscribe(data => {
-      this.projectsService.setProjects(data);
-      // console.log(this.projectsService.getProjects());
-      this.isLoadingProjects = false;
-    });
+    this.projectsStatus = "loading";
+    return this.projectsService.fetchProject().subscribe(
+      data => {
+        this.projectsService.setProjects(data);
+        this.projectsStatus = "loaded";
+      },
+      () => this.projectsStatus = "failed"
+    );
+  }
+
+  onRetry(): void {
+    // the Try again button is about to disappear, which would drop keyboard focus
+    this.document.getElementById("featured").focus({ preventScroll: true });
+    this.onFetchProjectsSubscription = this.onFetchProjects();
+    this.onFetchResumeSubscription = this.onFetchResume();
   }
 
   onFetchResume() {
-    return this.mediaLinksService.fetchResumeURL().subscribe((resumeURL: Resume) => {
-      this.mediaLinksService.setLinks(resumeURL.pdf, "resume");
-    });
+    return this.mediaLinksService.fetchResumeURL().subscribe(
+      (resumeURL: Resume) => this.mediaLinksService.setLinks(resumeURL.pdf, "resume"),
+      () => { /* the link already points to the backup resume in assets */ }
+    );
   }
 
   ngOnDestroy() {
@@ -116,6 +153,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 
     this.mobileViewSub.unsubscribe();
+    this.projectLinkSub.unsubscribe();
     this.onProjectSelectedSub.unsubscribe();
   }
 

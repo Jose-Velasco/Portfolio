@@ -1,67 +1,51 @@
-@import "../../app.component.scss";
+@import "../shared";
 
 .link-tab-container {
   display: flex;
   flex-direction: column;
-  width: 11rem;
+  width: 170px;
+  margin-left: -106px;
 }
 
-.link-tab-wraper {
-  position: relative;
-  left: -110px;
-  background-color: #0076b2;
-  padding: 0.5rem;
-  text-transform: uppercase;
-  padding: 0rem 0rem 0rem 2rem;
-  transition: transform 1.5s;
-  a {
-    display: flex;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
-    height: 100%;
-    width: 100%;
+.link-tab {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 12px 0 22px;
+  background-color: $color-linkedin;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.5s;
+
+  &:hover {
+    transform: translateX(104px);
   }
 
-  // check global scss stylesheet for linkedin icon color
-  .link-tab-icon {
-    padding: 0.25rem;
-    height: 2.5rem;
+  &:focus-visible {
+    transform: translateX(104px);
+    outline: 3px solid #ffffff;
+    outline-offset: -6px;
   }
+}
 
-  .tab-github-icon {
-    fill: #ffffff;
-    padding-left: 0.75rem;
-  }
-
-  .tab-envelope-icon {
-    color: #ffffff;
-    padding-left: 1.3rem;
-  }
-
-  .tab-adress-card-icon {
-    color: #ffffff;
-    padding-left: 0.5rem;
-  }
+.link-tab-icon {
+  width: 36px;
+  height: 36px;
+  // the github icon has no color of its own
+  fill: #ffffff;
 }
 
 .link-tab-github {
-  background-color: #333333;
+  background-color: $color-github;
 }
 
 .link-tab-envelope {
-  background-color: #68b8ae;
+  background-color: $color-email;
 }
 
-.link-tab-adress-card {
+.link-tab-address-card {
   background-color: $color-secondary-text;
-}
-
-// .test-animin {
-//   transition: transform 2s;
-// }
-
-.link-tab-wraper:hover {
-  transform: translateX(105px);
-
 }

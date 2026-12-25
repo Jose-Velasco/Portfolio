@@ -1,0 +1,317 @@
+@import "../shared/shared";
+
+$key-shine: #eee6fa;
+$key-side: #bba6da;
+
+.skills {
+  position: relative;
+  box-sizing: border-box;
+  padding: 156px 64px 172px;
+  overflow: hidden;
+  @include sky;
+}
+
+// the white cloud borders above and below the section
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 130px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edge-top {
+  top: -1px;
+  transform: scaleY(-1);
+}
+
+.edge-bottom {
+  bottom: -1px;
+}
+
+.edge-clouds {
+  position: absolute;
+  bottom: 0;
+  left: -600px;
+  right: -600px;
+  height: 100px;
+  background: url(../../assets/svgs/cloud-edge.svg) 0 100% / 600px 100px repeat-x;
+}
+
+.edge-clouds-back {
+  opacity: 0.5;
+  transform: translate(0, -20px);
+  animation: edge-drift 60s linear infinite;
+}
+
+// one full 600px tile, so the loop has no visible jump
+@keyframes edge-drift {
+  from { transform: translate(-300px, -20px); }
+  to { transform: translate(300px, -20px); }
+}
+
+.cloud {
+  position: absolute;
+  @include cloud-shadow;
+  animation: cloud-drift 38s linear infinite alternate;
+}
+
+.cloud-left {
+  top: 170px;
+  left: 7%;
+  width: 150px;
+}
+
+.cloud-right {
+  top: 196px;
+  right: 8%;
+  width: 110px;
+  animation-duration: 30s;
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(90px); }
+}
+
+.title-cloud {
+  position: relative;
+  width: 340px;
+  height: 174px;
+  margin: 0 auto 28px;
+}
+
+.title-cloud-pole {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  width: 6px;
+  height: 70px;
+  margin-left: -3px;
+  background-color: $color-secondary-text;
+}
+
+.title-cloud-face {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  animation: title-cloud-bob 3s ease-in-out infinite alternate;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    @include cloud-shadow;
+  }
+}
+
+@keyframes title-cloud-bob {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(4px); }
+}
+
+.title {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: $color-primary-text;
+  // keeps the whole cloud in view when a link scrolls here
+  scroll-margin-top: 170px;
+
+  // only gets focus from code, after scrolling to a section
+  &:focus {
+    outline: none;
+  }
+}
+
+.keyboard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 24px 30px;
+  border-radius: 26px;
+  background-color: #e9e2f6;
+  box-shadow: 0 10px 0 #c3b1df, 0 22px 34px rgba(0, 0, 0, 0.27);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 84px;
+  border-radius: 14px;
+  background-color: #ffffff;
+  box-shadow: inset 0 -4px 5px $key-shine, 0 7px 0 $key-side, 0 11px 9px rgba(0, 0, 0, 0.13);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: default;
+  animation: key-tap 14s linear infinite;
+
+  img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  &:hover,
+  &:active {
+    animation: none;
+    transform: translateY(6px);
+    box-shadow: inset 0 0 0 3px $color-blue, 0 1px 0 $key-side;
+  }
+}
+
+.key-text {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+@keyframes key-tap {
+  0%, 2.6%, 100% {
+    transform: none;
+  }
+
+  0.7%, 1.8% {
+    transform: translateY(6px);
+    box-shadow: inset 0 -2px 3px $key-shine, 0 1px 0 $key-side, 0 2px 3px rgba(0, 0, 0, 0.13);
+  }
+}
+
+.key-row-name {
+  flex: none;
+  font-size: 17px;
+  font-weight: 900;
+  color: $color-primary-text;
+  animation: none;
+}
+
+// the different widths stagger the rows like on a real keyboard
+.row-ai .key-row-name {
+  width: 150px;
+  background-color: $color-gold;
+}
+
+.row-backend .key-row-name {
+  width: 186px;
+  background-color: $color-blue;
+}
+
+.row-frontend .key-row-name {
+  width: 222px;
+  background-color: #ffb3c1;
+}
+
+.row-tools .key-row-name {
+  width: 134px;
+  background-color: #9be15d;
+}
+
+// makes room for the longest names, PostgreSQL and pgvector
+@media (max-width: $tablet) {
+  .skills {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  .key-text,
+  .key-row-name {
+    font-size: 15px;
+  }
+
+  .row-ai .key-row-name {
+    width: 84px;
+  }
+
+  .row-backend .key-row-name {
+    width: 104px;
+  }
+
+  .row-frontend .key-row-name {
+    width: 124px;
+  }
+
+  .row-tools .key-row-name {
+    width: 74px;
+  }
+}
+
+@media (max-width: 960px) {
+  .keyboard {
+    gap: 22px;
+    padding: 16px 12px 22px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 12px 8px;
+  }
+
+  .key {
+    flex: 1 1 21%;
+    min-width: 72px;
+    height: 76px;
+  }
+
+  .row .key-row-name {
+    flex: 1 1 100%;
+    height: 46px;
+  }
+}
+
+@media (max-width: $phone) {
+  .skills {
+    padding: 104px 12px 112px;
+  }
+
+  .cloud {
+    display: none;
+  }
+
+  .title {
+    bottom: 26px;
+    font-size: 28px;
+  }
+
+  .edge {
+    height: 80px;
+  }
+
+  .edge-clouds {
+    height: 50px;
+    background-size: 300px 50px;
+  }
+}

@@ -1,6 +1,7 @@
 <div class="card-container">
   <div class="card-highlight"></div>
   <div class="icon-wrapper">
-    <img [src]="icon.imageURL" [alt]="icon.name" [title]="icon.name">
+    <img *ngIf="icon.imageURL && icon.imageURL !== '#'; else noIcon" [src]="icon.imageURL" [alt]="icon.name" [title]="icon.name">
+    <ng-template #noIcon>{{ icon.name }}</ng-template>
   </div>
 </div>

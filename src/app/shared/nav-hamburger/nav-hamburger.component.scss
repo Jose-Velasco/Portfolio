@@ -1,23 +1,194 @@
-@import "../../app.component.scss";
+@import "../shared";
 
-.hamburger-container {
-  display: flex;
-  height: 3.7rem;
-  width: 3rem;
-  justify-content: center;
-  align-items: center;
+.menu-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  padding: 0;
 
-
-  i {
-    height: 50%;
-    color: $color-secondary-text;
-    font-size: 2.5rem;
-    cursor: pointer;
-    transition: transform 0.2s linear;
-  }
-  i:active {
-    transform: scale(120%);
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 2.5;
   }
 }
 
+.backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 7;
+  background-color: rgba(0, 0, 0, 0.5);
+}
 
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  width: 312px;
+  max-width: 100%;
+  animation: slide-in 0.35s ease-out;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+}
+
+.title-bar {
+  @include window-title-bar(56px, 30px, 9px);
+  padding-left: 6px;
+
+  .close-btn {
+    @include window-close-btn(48px);
+    margin-right: -9px;
+  }
+}
+
+// only this part scrolls, so the close button is always in reach on short screens
+.scroll-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sky {
+  position: relative;
+  flex: 1 0 auto;
+  overflow: hidden;
+  padding: 44px 24px 40px;
+  @include sky;
+}
+
+.cloud {
+  position: absolute;
+  @include cloud-shadow;
+  animation: cloud-drift 36s linear infinite alternate;
+}
+
+.cloud-top {
+  top: 8px;
+  left: -14px;
+  width: 110px;
+}
+
+.cloud-middle {
+  top: 226px;
+  right: 4px;
+  width: 130px;
+  animation-duration: 28s;
+}
+
+.cloud-bottom {
+  bottom: 26px;
+  left: 10px;
+  width: 150px;
+  animation-duration: 44s;
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-30px); }
+  to { transform: translateX(60px); }
+}
+
+.sections {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-btn {
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 18px 0 20px;
+  letter-spacing: 0.06em;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+}
+
+.profiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 118px;
+  color: $color-secondary-text;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  @include tile;
+
+  // the stripe along the top, same as on the tech tiles
+  &::before {
+    content: '';
+    width: 100%;
+    height: 9px;
+    margin-top: 8px;
+    background-color: #ebe0fd;
+  }
+
+  &:hover {
+    background-color: #f6f0ff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-blue-dark;
+    outline-offset: 2px;
+  }
+}
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 9px 0 6px;
+  border-radius: 10px;
+  background-color: $color-linkedin;
+  color: #ffffff;
+
+  svg {
+    width: 32px;
+    height: 32px;
+    // the github icon has no color of its own
+    fill: #ffffff;
+  }
+}
+
+.profile-icon-github {
+  background-color: $color-github;
+}
+
+.profile-icon-email {
+  background-color: $color-email;
+}
+
+.profile-icon-resume {
+  background-color: $color-secondary-text;
+}

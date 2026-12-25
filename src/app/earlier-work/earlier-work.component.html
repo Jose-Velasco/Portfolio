@@ -1,0 +1,14 @@
+<ng-container *ngIf="projects | async as earlierProjects">
+  <section *ngIf="earlierProjects.length > 0" aria-labelledby="earlier">
+    <h2 id="earlier" class="section-title" tabindex="-1">Earlier work</h2>
+    <div class="projects">
+      <article *ngFor="let project of earlierProjects" class="project">
+        <app-project-image class="project-image" [imageURL]="project.cardImage?.image"></app-project-image>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-abstract">{{ project.abstract }}</p>
+        <a class="btn btn-small" [routerLink]="[]" [queryParams]="{ project: project.link }"
+          [attr.aria-label]="'View project: ' + project.title">View project</a>
+      </article>
+    </div>
+  </section>
+</ng-container>
