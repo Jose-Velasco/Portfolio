@@ -1,30 +1,32 @@
+@import "../shared";
+
 .card-container {
-  border-radius: 15px;
-  box-shadow: 4px 4px 15px 1px #888888;
-  display: inline-block;
-  padding: 1rem;
-  // padding: 1.6rem 0rem 1.6rem 0rem;
-  overflow: hidden;
-  box-shadow: inset 0em -0.4em 0.3em rgba(215, 194, 235, 1), inset 0.2em 0em 0.5em rgba(215, 194, 235, 0.6), 0.4em 0.5em 1.5em #888888;
+  display: flex;
+  flex-direction: column;
+  width: 92px;
+  height: 92px;
+  @include tile;
 }
 
 .card-highlight {
-  background-color: #EBE0FD;
-  height: 10px;
-  width: 200%;
-  position: relative;
-  left: -35px;
-  top: -8px
+  flex-shrink: 0;
+  height: 8px;
+  margin-top: 7px;
+  background-color: #ebe0fd;
 }
 
-// .devicon {
-//   width: 5px;
-//   height: 5px;
-// }
-
 .icon-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+
   img {
-    width: 3.9rem;
-    height: 3.9rem;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
   }
 }
