@@ -22,6 +22,7 @@ export class ProjectsService {
 
   private _projects = new BehaviorSubject<Project[]>([]);
 
+  readonly projects: Observable<Project[]> = this._projects.asObservable();
   // both keep the order set in the Django admin
   readonly featuredProjects: Observable<Project[]> = this._projects.pipe(
     map(projects => projects.filter(project => project.isFeatured))

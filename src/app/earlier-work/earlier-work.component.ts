@@ -17,8 +17,4 @@ export class EarlierWorkComponent implements OnInit {
     this.projects = this.projectService.earlierProjects;
   }
 
-  onViewProject(selectedProject: Project): void {
-    this.projectService.onProjectSelected(selectedProject);
-  }
-
 }

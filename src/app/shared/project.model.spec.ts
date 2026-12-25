@@ -21,4 +21,25 @@ describe('Project', () => {
     expect(projectWithAlbum({ images: [], thumbnail: "#" }).cardImage).toBeNull();
     expect(projectWithAlbum(null).cardImage).toBeNull();
   });
+
+  describe('link', () => {
+    function projectWithTitle(title: string): Project {
+      return new Project(12, title, "", "", "", "", "", null, [], false, false, "", "", "");
+    }
+
+    it('should hold the number and the words of the title', () => {
+      expect(projectWithTitle("URBAN-SYN").link).toBe("12-urban-syn");
+      expect(projectWithTitle("José's  C++ app!").link).toBe("12-joses-c-app");
+      expect(projectWithTitle("???").link).toBe("12");
+    });
+
+    it('should be found by its number only', () => {
+      const project = projectWithTitle("New title");
+      expect(project.matchesLink("12-old-title")).toBe(true);
+      expect(project.matchesLink("12")).toBe(true);
+      expect(project.matchesLink("1-new-title")).toBe(false);
+      expect(project.matchesLink("new-title")).toBe(false);
+      expect(project.matchesLink(null)).toBe(false);
+    });
+  });
 });

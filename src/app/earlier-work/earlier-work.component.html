@@ -6,8 +6,8 @@
         <app-project-image class="project-image" [imageURL]="project.cardImage?.image"></app-project-image>
         <h3 class="project-title">{{ project.title }}</h3>
         <p class="project-abstract">{{ project.abstract }}</p>
-        <button type="button" class="btn btn-small" (click)="onViewProject(project)"
-          [attr.aria-label]="'View project: ' + project.title">View project</button>
+        <a class="btn btn-small" [routerLink]="[]" [queryParams]="{ project: project.link }"
+          [attr.aria-label]="'View project: ' + project.title">View project</a>
       </article>
     </div>
   </section>

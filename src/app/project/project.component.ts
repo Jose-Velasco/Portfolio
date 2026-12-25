@@ -18,8 +18,4 @@ export class ProjectComponent implements OnInit {
     this.projects = this.projectService.featuredProjects;
   }
 
-  onViewProject(selectedProject: Project): void {
-    this.projectService.onProjectSelected(selectedProject);
-  }
-
 }

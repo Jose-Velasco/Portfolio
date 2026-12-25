@@ -1,8 +1,9 @@
 import { Component, OnInit, ComponentFactoryResolver, ViewChild, OnDestroy, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, Location } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectInfoModalComponent } from '../shared/project-info-modal/project-info-modal.component';
 import { PlaceholderDirective } from '../shared/placeholder/placeholder.directive';
-import { Subscription } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ProjectsService } from '../services/projects.service';
 import { MediaLinksService } from '../services/media-links.service';
@@ -22,6 +23,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   private closeSub: Subscription;
   private mobileViewSub: Subscription;
   private onProjectSelectedSub: Subscription;
+  private projectLinkSub: Subscription;
+  // true while the visitor is still on the project link that brought them to the site
+  private cameFromProjectLink: boolean;
   private onFetchProjectsSubscription: Subscription;
   private onFetchResumeSubscription: Subscription;
 
@@ -30,6 +34,9 @@ export class HomeComponent implements OnInit, OnDestroy {
     private breakpointObserver: BreakpointObserver,
     private projectsService: ProjectsService,
     private mediaLinksService: MediaLinksService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location,
     @Inject(DOCUMENT) private document: Document) { }
 
   ngOnInit(): void {
@@ -49,12 +56,24 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       });
 
-      // when a projects is selected for viewing open modal
-      this.onProjectSelectedSub = this.projectsService.projectSelectedObserv
-        .subscribe((projectIndex: Project) => {
-          if (projectIndex != null) {
-            this.onClick();
-          }
+    // when a projects is selected for viewing open modal
+    this.onProjectSelectedSub = this.projectsService.projectSelectedObserv
+      .subscribe((project: Project) => {
+        if (project != null) {
+          this.showProjectInfoModal();
+        } else if (this.projectInfoModalHost) {
+          this.projectInfoModalHost.viewContainerRef.clear();
+        }
+      });
+
+    // The address decides which project is open, so links, refresh, Back and Forward all work.
+    // A link can arrive before the projects do, which is why it waits for both.
+    this.cameFromProjectLink = this.route.snapshot.queryParamMap.has("project");
+    this.projectLinkSub = combineLatest([this.route.queryParamMap, this.projectsService.projects])
+      .subscribe(([params, projects]) => {
+        const link = params.get("project");
+        this.cameFromProjectLink = this.cameFromProjectLink && link !== null;
+        this.projectsService.onProjectSelected(projects.find(project => project.matchesLink(link)) || null);
       });
   }
 
@@ -75,11 +94,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     section.scrollIntoView({ behavior: isMotionReduced ? "auto" : "smooth" });
   }
 
-  onClick(): void {
-    this.showProjectInfoModal("modal clicked");
+  private closeProject(): void {
+    this.projectsService.onProjectSelected(null);
+    if (this.cameFromProjectLink) {
+      // going back would leave the site, so change the address in place
+      this.router.navigate([], { queryParams: {}, replaceUrl: true });
+    } else {
+      // same as the Back button, so closed projects do not pile up in the history
+      this.location.back();
+    }
   }
 
-  private showProjectInfoModal(message: string): void {
+  private showProjectInfoModal(): void {
     const projectInfoModalCmpFactory = this.componentFactoryResolver.resolveComponentFactory(
       ProjectInfoModalComponent
     );
@@ -89,11 +115,9 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     const componentRef = hostViewContainerRef.createComponent(projectInfoModalCmpFactory);
 
-    // use .instance to access to the properties of the modal to be able to assign values
-    componentRef.instance.message = "This is from comonpnetRef instance";
     this.closeSub = componentRef.instance.close.subscribe(() => {
       this.closeSub.unsubscribe();
-      hostViewContainerRef.clear();
+      this.closeProject();
     });
   }
 
@@ -134,6 +158,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
 
     this.mobileViewSub.unsubscribe();
+    this.projectLinkSub.unsubscribe();
     this.onProjectSelectedSub.unsubscribe();
   }
 
