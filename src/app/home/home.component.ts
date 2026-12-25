@@ -1,4 +1,5 @@
-import { Component, OnInit, ComponentFactoryResolver, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ComponentFactoryResolver, ViewChild, OnDestroy, Inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { ProjectInfoModalComponent } from '../shared/project-info-modal/project-info-modal.component';
 import { PlaceholderDirective } from '../shared/placeholder/placeholder.directive';
 import { Subscription } from 'rxjs';
@@ -28,7 +29,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     private componentFactoryResolver: ComponentFactoryResolver,
     private breakpointObserver: BreakpointObserver,
     private projectsService: ProjectsService,
-    private mediaLinksService: MediaLinksService) { }
+    private mediaLinksService: MediaLinksService,
+    @Inject(DOCUMENT) private document: Document) { }
 
   ngOnInit(): void {
 
@@ -64,9 +66,14 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.isHamburgerToggled = clickEvent;
   }
 
-  // onClickFeaturedProject() {
-  //   this.projectsService.firstFeaturedProjectIndex();
-  // }
+  // A plain href="#featured" would leave the page, because the site uses <base href>.
+  // Focus moves too, so the next Tab press continues from the section.
+  scrollToSection(id: string): void {
+    const section = this.document.getElementById(id);
+    const isMotionReduced = this.breakpointObserver.isMatched("(prefers-reduced-motion: reduce)");
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ behavior: isMotionReduced ? "auto" : "smooth" });
+  }
 
   onClick(): void {
     this.showProjectInfoModal("modal clicked");
@@ -93,7 +100,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   onFetchProjects() {
     return this.projectsService.fetchProject().subscribe(data => {
       this.projectsService.setProjects(data);
-      // console.log(this.projectsService.getProjects());
       this.isLoadingProjects = false;
     });
   }
