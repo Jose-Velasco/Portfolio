@@ -1,9 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Project } from '../shared/project.model';
-import { Observable, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable, BehaviorSubject, throwError, timer } from 'rxjs';
+import { map, mergeMap, retryWhen, timeout } from 'rxjs/operators';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { environment } from "../../environments/environment";
+
+const MAX_RETRIES = 2;
+const FIRST_RETRY_DELAY_MS = 1000;
+// covers all the tries together, because a server that never answers sends no error to retry on
+const LOAD_TIME_LIMIT_MS = 10000;
 
 @Injectable({
   providedIn: 'root'
@@ -50,7 +55,23 @@ export class ProjectsService {
   }
 
   fetchProject() {
-    return this.http.get<Project[]>(`${this._backendApiURL}/projects`, {headers: this._httpHeaders});
+    return this.http.get<Project[]>(`${this._backendApiURL}/projects`, {headers: this._httpHeaders}).pipe(
+      retryWhen(errors => errors.pipe(
+        mergeMap((error, retryCount) => {
+          if (retryCount >= MAX_RETRIES || !this.canRecover(error)) {
+            return throwError(error);
+          }
+          // the wait doubles each time, so a struggling server gets room to recover
+          return timer(FIRST_RETRY_DELAY_MS * 2 ** retryCount);
+        })
+      )),
+      timeout(LOAD_TIME_LIMIT_MS)
+    );
+  }
+
+  // status 0 means no answer at all, 429 is too many requests and 5xx is a server error
+  private canRecover(error: HttpErrorResponse): boolean {
+    return error.status === 0 || error.status === 429 || error.status >= 500;
   }
 
   get projectSelectedObserv(): Observable<Project> {

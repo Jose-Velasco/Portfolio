@@ -15,9 +15,9 @@ import { Project } from '../shared/project.model';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  isMobileView: boolean = false;
-  isHamburgerToggled: boolean = false;
-  isLoadingProjects: boolean = true;
+  isMobileView = false;
+  isHamburgerToggled = false;
+  projectsStatus: "loading" | "loaded" | "failed" = "loading";
   @ViewChild(PlaceholderDirective) projectInfoModalHost: PlaceholderDirective;
   private closeSub: Subscription;
   private mobileViewSub: Subscription;
@@ -58,7 +58,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       });
   }
 
-  get mediaLinksFromService(): MediaLink{
+  get mediaLinksFromService(): MediaLink {
     return this.mediaLinksService.links;
   }
 
@@ -98,16 +98,28 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   onFetchProjects() {
-    return this.projectsService.fetchProject().subscribe(data => {
-      this.projectsService.setProjects(data);
-      this.isLoadingProjects = false;
-    });
+    this.projectsStatus = "loading";
+    return this.projectsService.fetchProject().subscribe(
+      data => {
+        this.projectsService.setProjects(data);
+        this.projectsStatus = "loaded";
+      },
+      () => this.projectsStatus = "failed"
+    );
+  }
+
+  onRetry(): void {
+    // the Try again button is about to disappear, which would drop keyboard focus
+    this.document.getElementById("featured").focus({ preventScroll: true });
+    this.onFetchProjectsSubscription = this.onFetchProjects();
+    this.onFetchResumeSubscription = this.onFetchResume();
   }
 
   onFetchResume() {
-    return this.mediaLinksService.fetchResumeURL().subscribe((resumeURL: Resume) => {
-      this.mediaLinksService.setLinks(resumeURL.pdf, "resume");
-    });
+    return this.mediaLinksService.fetchResumeURL().subscribe(
+      (resumeURL: Resume) => this.mediaLinksService.setLinks(resumeURL.pdf, "resume"),
+      () => { /* the link already points to the backup resume in assets */ }
+    );
   }
 
   ngOnDestroy() {

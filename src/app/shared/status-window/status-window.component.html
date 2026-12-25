@@ -1,0 +1,51 @@
+<div class="window">
+  <div class="title-bar" aria-hidden="true">
+    <span class="dot dot-red"></span>
+    <span class="dot dot-yellow"></span>
+    <span class="dot dot-green"></span>
+  </div>
+  <div class="content">
+    <img class="cloud cloud-top" src="./assets/svgs/cloud.svg" alt="">
+    <img class="cloud cloud-middle" src="./assets/svgs/cloud.svg" alt="">
+    <img class="cloud cloud-bottom" src="./assets/svgs/cloud.svg" alt="">
+
+    <!-- role="status" makes screen readers read the text out when it changes -->
+    <div class="message" role="status">
+      <p class="title">{{ hasFailed ? "Projects couldn't load" : "Loading projects" }}</p>
+      <svg class="face" viewBox="0 0 196 150" aria-hidden="true">
+        <g *ngIf="hasFailed" fill="#1d8fb3">
+          <path class="drop" d="M62 112c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"></path>
+          <path class="drop" d="M98 118c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"></path>
+          <path class="drop" d="M134 112c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z"></path>
+        </g>
+        <g class="face-cloud">
+          <use xlink:href="./assets/svgs/cloud.svg#cloud" width="196" height="100"></use>
+          <circle cx="80" cy="60" r="5" fill="#212931"></circle>
+          <circle cx="118" cy="60" r="5" fill="#212931"></circle>
+          <path [attr.d]="hasFailed ? 'M90 78q9 -9 18 0' : 'M90 72q9 9 18 0'" fill="none" stroke="#212931"
+            stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="66" cy="71" r="6" fill="#ffcccc"></circle>
+          <circle cx="132" cy="71" r="6" fill="#ffcccc"></circle>
+        </g>
+      </svg>
+      <p class="text">
+        {{ hasFailed ? "The server isn't responding right now. Try again, or see my work on GitHub." : "One moment..." }}
+      </p>
+    </div>
+
+    <div *ngIf="hasFailed" class="buttons">
+      <button type="button" class="btn" (click)="retry.emit()">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 4v6h-6M19.5 10A8.2 8.2 0 1 0 20 14.5"></path>
+        </svg>
+        Try again
+      </button>
+      <a class="btn" [href]="githubURL" target="_blank" rel="noopener">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path>
+        </svg>
+        See my GitHub
+      </a>
+    </div>
+  </div>
+</div>

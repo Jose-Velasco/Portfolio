@@ -20,6 +20,7 @@ import { ImageCarouselComponent } from './shared/image-carousel/image-carousel.c
 import { SkillIconLocalUrlPipe } from './shared/pipes/skill-icon-local-url.pipe';
 import { TechCardComponent } from './shared/tech-card/tech-card.component';
 import { ProjectImageComponent } from './shared/project-image/project-image.component';
+import { StatusWindowComponent } from './shared/status-window/status-window.component';
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { ProjectImageComponent } from './shared/project-image/project-image.comp
     EarlierWorkComponent,
     SkillsKeyboardComponent,
     ProjectImageComponent,
+    StatusWindowComponent,
   ],
   imports: [
     BrowserModule,
